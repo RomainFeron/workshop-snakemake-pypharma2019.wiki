@@ -1,5 +1,3 @@
-## Defining rules
-
 Rules are the basic blocks of a Snakemake workflow. A **rule** is like a recipe indicating how to produce a specific **output**; the actual application of a rule to create an output is called a **job**.
 
 A rule is defined in Snakefile with the _keyword_ `rule`, and contains _directives_ which indicate the rule's properties. We will learn about directives over the course of the workshop.
