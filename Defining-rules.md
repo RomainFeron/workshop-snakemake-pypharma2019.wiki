@@ -31,3 +31,5 @@ rule first_step:
 ```
 
 Note that with this rule definition, Snakemake will **not run** if `data/first_step.tsv` does not exist.
+
+Rules can have multiple input and/or output files, with each file on a single line ending with a comma. In the shell command, multiple input will be **unpacked**, meaning `{input}` will be replaced with a space-separated list of input files. Alternatively, individual input files can be accessed by index with the syntax `{input[N]}`.
