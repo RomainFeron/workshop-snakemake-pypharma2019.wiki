@@ -45,3 +45,5 @@ rule first_step:
         'cat {input} > {output};'
         'echo {input[0]}'
 ```
+
+**Do not forget the commas between input / output files ! It's the source of many errors when starting to write workflows.**
