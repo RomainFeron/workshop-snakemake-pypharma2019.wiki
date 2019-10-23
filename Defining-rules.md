@@ -47,3 +47,5 @@ rule first_step:
 ```
 
 **Do not forget the commas between input / output files ! It's the source of many errors when starting to write workflows.**
+
+For more detailed information about defining rules, check the [relevant section](https://snakemake.readthedocs.io/en/latest/snakefiles/rules.html#rules) in Snakemake's official documentation.
