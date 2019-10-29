@@ -104,4 +104,9 @@ Visualize the resulting workflow’s Directed Acyclic Graph.
 
 * Save the results as a PNG or SVG picture.
 
+**Hint**
 
+<details>
+  <summary>Click to expand</summary>
+  <br/> Command: snakemake --dag | dot -Tpng > dag.png
+</details>
