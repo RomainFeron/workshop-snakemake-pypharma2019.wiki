@@ -3,4 +3,4 @@
 * [Rule dependencies](Rule-dependencies)
 * [Wildcards](Wildcards)
 * [Executing workflows](Executing-Workflows)
-* [Basic concepts: Exercises](Basic-concepts:-Exercises)
+* [Basic concepts: Exercises](https://github.com/RomainFeron/snakemake_workshop/wiki/Basic-concepts:-Exercises)
