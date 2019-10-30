@@ -32,19 +32,7 @@ rule first_step:
 
 Note that with this rule definition, Snakemake will **not run** if `data/first_step.tsv` does not exist.
 
-Rules can have multiple input and/or output files, with each file on a single line ending with a comma. In the shell command, multiple input will be **unpacked**, meaning `{input}` will be replaced with a space-separated list of input files. Alternatively, individual input files can be accessed by index with the syntax `{input[N]}`. In the following example, the rule was modified to concatenate the two inputs in the output file with `cat` and print the content of the first one:
-
-```python
-rule first_step:
-    input:
-        'data/first_step_1.tsv',
-        'data/first_step_2.tsv'
-    output:
-        'results/first_step.txt'
-    shell:
-        'cat {input} > {output};'
-        'echo {input[0]}'
-```
+Rules can have multiple input and/or output files, with each file on a single line ending with a comma. In the shell command, multiple input will be **unpacked**, meaning `{input}` will be replaced with a space-separated list of input files. More information about multiple inputs and outputs will be provided in a later section of the workshop.
 
 **Do not forget the commas between input / output files ! It's the source of many errors when starting to write workflows.**
 
