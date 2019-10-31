@@ -4,3 +4,10 @@
 * [Wildcards](Wildcards)
 * [Executing workflows](Executing-Workflows)
 * [Basic concepts: Exercises](https://github.com/RomainFeron/snakemake_workshop/wiki/Basic-concepts:-Exercises)
+
+### Basic concepts II
+* [The expand syntax](The-'expand'-syntax)
+* [Multiple and named inputs and outputs](Multiple-and-named-inputs-and-outputs)
+* [Non-file rule parameters](Non-file-rule-parameters)
+* [Executing Python code](Executing-Python-code)
+* [Basic concepts II: Exercises](https://github.com/RomainFeron/snakemake_workshop/wiki/Basic-concepts-II:-Exercises)
