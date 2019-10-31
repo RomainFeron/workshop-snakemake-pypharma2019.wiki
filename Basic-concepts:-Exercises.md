@@ -1,4 +1,4 @@
-In this first series of exercise, we will implement the first steps of our Variant calling pipeline: aligning reads to a reference genomes, and sorting and indexing the resulting alignment files. We will use all the basic concepts introduced in this section.
+In this first series of exercises, we will implement the first steps of our Variant calling pipeline: aligning reads to a reference genomes, and sorting and indexing the resulting alignment files. We will use all the basic concepts introduced in this section.
 
 ***
 
