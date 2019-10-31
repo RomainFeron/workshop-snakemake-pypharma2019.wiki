@@ -41,5 +41,42 @@ shell('command {input} {output} {params}')
 
 The `run` directive can be useful to design wrappers around shell commands or implement small functions for which there is no simple existing software. However, for functions involving complex Python code, the `script` approach is preferred.
 
+***
+
 ### The 'script' directive
 
+The `script` directive replaces `shell` or `run` and it used to run external scripts. These scripts can be in Python, R, R Markdown, or Julia. We will only cover Python within this workshop; for more information about scripts in other languages, refer to the [scripts section](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html#external-scripts) of the official documentation.
+
+To call a script from the rule, specify the path to the script relative to the rule's snakefile. Within an Python script, all variables and directives from the rule calling the script are accessible via a `snakemake` Python object. This object also contains the workflow's global variables, such as wildcards and config parameters.
+
+The following example modifies the rule implemented in the previous section (the `run` directive) to use an external script. Assuming the script `first_step.py` is located in the same directory as the snakefile, the rule would then become:
+
+```Python
+rule first_step:
+    input:
+        'data/first_step.tsv'
+    output:
+        'results/first_step.txt'
+    params:
+        lines = 5
+    script:
+        'first_step.py'
+```
+
+The script `first_step.py` would contain the following code:
+
+```Python
+# Retrieve information from Snakemake
+input_file = open(snakemake.input[0])
+output_file = open(snakemake.output[0], 'w')
+n_lines = snakemake.params.lines
+
+# Process file
+for i in range(n_lines):
+    output_file.write(input_file.readline())
+```
+
+**Tip:** in many cases, it would be nice to have a script that can be called by Snakemake but also work with standard Python, so that the code can be reused in other projects. There are several ways to do that:
+
+* You could implement most of the functionalities in a module and use this module in a simple script called by Snakemake.
+* You could test for the existence of a `snakemake` object and handle parameter values differently (*e.g.* command-line arguments) if the object does not exist.
