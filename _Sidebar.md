@@ -11,3 +11,9 @@
 * [Non-file rule parameters](Non-file-rule-parameters)
 * [Executing Python code](Executing-Python-code)
 * [Basic concepts II: Exercises](https://github.com/RomainFeron/snakemake_workshop/wiki/Basic-concepts-II:-Exercises)
+
+### Advanced definition concepts
+* [Config files](Config-files)
+* [Advanced directives: threads, log, and benchmark](https://github.com/RomainFeron/snakemake_workshop/wiki/Advanced-directives:-threads,-log,-and-benchmark)
+* [Functions as input and output for rules](Functions-as-input-and-output-for-rules)
+* [Special output types](Special-output-types)
