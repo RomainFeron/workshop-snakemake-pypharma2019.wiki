@@ -17,3 +17,5 @@
 * [Advanced directives: threads, log, and benchmark](https://github.com/RomainFeron/snakemake_workshop/wiki/Advanced-directives:-threads,-log,-and-benchmark)
 * [Functions as input and output for rules](Functions-as-input-and-output-for-rules)
 * [Special output types](Special-output-types)
+* [Wildcard constraints](Wildcard-constraints)
+* [Advanced definition concepts: Exercises](https://github.com/RomainFeron/snakemake_workshop/wiki/Advanced-definition-concepts:-Exercises)
