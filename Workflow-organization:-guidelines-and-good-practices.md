@@ -24,7 +24,7 @@ Below is a list of recommendations:
 └── Snakefile                 # Main Snakefile for the workflow
 ```
 
-* Define all possible parameters as possible in a config file
+* Define all possible parameters in a config file
 * Don't be shy to use comments to explain your workflow; use docstring comments in rules
 
 ***
