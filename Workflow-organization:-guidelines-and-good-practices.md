@@ -25,6 +25,7 @@ Below is a list of recommendations:
 ```
 
 * Define all possible parameters in a config file
+* Use explicit rule and variable names; `first_step` was actually not a good name for a rule !
 * Don't be shy to use comments to explain your workflow; use docstring comments in rules
 
 ***
