@@ -19,3 +19,10 @@
 * [Special output types](Special-output-types)
 * [Wildcard constraints](Wildcard-constraints)
 * [Advanced definition concepts: Exercises](https://github.com/RomainFeron/snakemake_workshop/wiki/Advanced-definition-concepts:-Exercises)
+
+### Workflow organization and advanced execution concepts
+* [Modularization: snakefiles and subworkflows](https://github.com/RomainFeron/snakemake_workshop/wiki/Modularization:-snakefiles-and-subworkflows)
+* [Automatic software deployment with Conda](Automatic-software-deployment-with-Conda)
+* [Official wrappers](Official-wrappers)
+* [Workflow organization: guidelines and good practices](https://github.com/RomainFeron/snakemake_workshop/wiki/Workflow-organization:-guidelines-and-good-practices)
+* [Workflow organization: Exercises](https://github.com/RomainFeron/snakemake_workshop/wiki/Workflow-organization:-Exercises)
