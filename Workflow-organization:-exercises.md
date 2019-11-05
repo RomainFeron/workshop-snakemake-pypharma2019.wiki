@@ -47,18 +47,16 @@ Update the workflow to make use of Conda environments. You can decide how to org
 
 **Context**
 
-After adding conda environments, we now have the definitive 
+After adding conda environments, we now have all the files that will be in the final version of our workflow. It's a good time to organize the directory according to the official guidelines.
 
 **Task**
 
-Generalize the alignment rule to handle any reads file present in `data`. From now on, rules should always be written to handle any relevant input from previous rules.
+Organize the workflow directory to follow the official guidelines.
 
-**Hint**
+**Details**
 
-<details>
-  <summary>Click to expand</summary>
-  <br/>Use a wildcard to specify the reads file name.
-</details>
+* Implement the proper directory structure
+* Name and organize files according to the guidelines; add comments if you would like
 
 ***
 
@@ -66,16 +64,16 @@ Generalize the alignment rule to handle any reads file present in `data`. From n
 
 **Context**
 
-We aligned the reads to the reference and generated BAM files. Many analyses assume that BAM files are sorted by genomic coordinates, because sorted BAM files can be processed much more easily than unsorted ones.
+With the Conda integration, we now have a perfectly reproducible workflow. To follow the official guidelines and get an even cleaner workflow, we will use official wrappers when they are available.
 
 **Task**
 
-Implement a rule to sort the BAM files with [Samtools](http://www.htslib.org/doc/samtools.html).
+Update the workflow to make use of wrappers when possible.
 
 **Details**
 
-* The command to sort BAM files with Samtools is `samtools sort -O bam <alignment_file> > <output_file>`
-* The **-O** parameter specify the output format. By default, the results are output to `stdout`, which we redirect to the output file with `>`. 
+* Check the [official wrapper repository](https://snakemake-wrappers.readthedocs.io/en/stable/) to find whether wrappers are available for the software used in the workflow
+* Modify the rules to use wrappers when they are available
 
 ***
 
@@ -83,38 +81,11 @@ Implement a rule to sort the BAM files with [Samtools](http://www.htslib.org/doc
 
 **Context**
 
-Just like we did with the reference assembly, it is common to index alignment files to speed up access to specific regions in the alignment.
+This is it, the workflow is now complete ! All that's left to do is to create an archive for redistribution.
 
 **Task**
 
-Implement a rule to index the sorted BAM files with [Samtools](http://www.htslib.org/doc/samtools.html).
-
-**Details**
-
-* The command to index BAM files with Samtools is `samtools index <alignment_file>`
-
-***
-
-### Exercise 6
-
-**Context**
-
-We have now implement the first steps of our pipeline. We would like to visualize the process with Snakemake's built-in DAG visualization feature.
-
-**Task**
-
-Visualize the resulting workflow’s Directed Acyclic Graph.
-
-**Details**
-
-* Save the results as a PNG or SVG picture.
-
-**Hint**
-
-<details>
-  <summary>Click to expand</summary>
-  <br/> Command: snakemake --dag | dot -Tpng > dag.png
-</details>
+Create an archive of your workflow using Snakemake's built-in functionality
 
 ***
 
