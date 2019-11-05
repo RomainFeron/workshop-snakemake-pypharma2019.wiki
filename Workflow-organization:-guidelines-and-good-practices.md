@@ -8,7 +8,8 @@ Below is a list of recommendations:
 * Use the extension `.smk` for snakefiles (except for the main `Snakefile`)
 * The following organization is recommended for a complete workflow repository:
 
-```.
+```bash
+.
 ├── config.yaml               # Config file defining parameter values for the workflow
 ├── envs                      # Directory for Conda environments 
 │   ├── first_task.yaml       # Conda environment file
@@ -22,3 +23,10 @@ Below is a list of recommendations:
 │   └── script.py             # External script (Python, R, Julia ...)    
 └── Snakefile                 # Main Snakefile for the workflow
 ```
+
+* Define all possible parameters as possible in a config file
+* Don't be shy to use comments to explain your workflow; use docstring comments in rules
+
+***
+
+If you follow these guidelines, you will be able to easily package your workflow in an archive by running `snakemake --archive <name>.tar.gz`. The archive will contain all code and config files under version control (git), as well as all input files, all environment files, and even the software packages from these conda environments. Consequently, the workflow can be reproduced entirely by decompressing the archive and running snakemake within the main directory.
