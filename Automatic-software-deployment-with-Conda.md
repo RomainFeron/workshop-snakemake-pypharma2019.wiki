@@ -61,4 +61,6 @@ rule first_step:
         '<software1> {input} | <software2> {output}'
 ```
 
-By default, Snakemake will not install and deploy Conda environment unless you specify the runtime parameter `--use-conda`; this way, users can still execute the workflow with their own version of the software if they wish.
+By default, Snakemake **will not install and deploy Conda environment** unless you specify the runtime parameter `--use-conda`; this way, users can still execute the workflow with their own version of the software if they wish.
+
+The same Conda environment can be used in multiple rules, and you can have multiple environments in your workflow. How you implement the environments is up to you; a suggested approach is to try to be modular while avoiding to create an environment for each rule (installing environments can take some time on the first run).
