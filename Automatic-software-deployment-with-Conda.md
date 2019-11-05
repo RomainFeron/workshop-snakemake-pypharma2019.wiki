@@ -29,6 +29,36 @@ dependencies:
     - samtools=1.9
     - bwa=0.7.17
     - pysam=0.15.0
-
 ```
 
+The easiest way to know if a software is available in a Conda channel is to simply google "Conda <software>" !
+
+***
+
+Snakemake provides Conda integration to automatically install and load software required by a rule. In practice, you define a Conda environment in a yaml file (see example above), and you then associate this environment to a rule with the syntax `conda: 'path/to/env/file.yaml'`:
+
+**rule_env.yaml:**
+```yaml
+name: rule-env
+channels:
+    - conda-forge
+    - bioconda
+dependencies:
+    - <software1>=<version1>
+    - <software2>=<version2>
+```
+
+**Snakefile:**
+```python
+rule first_step:
+    input:
+        'data/first_step.tsv'
+    output:
+        'results/first_step.txt'
+    conda:
+        'rule_env.yaml'
+    shell:
+        '<software1> {input} | <software2> {output}'
+```
+
+By default, Snakemake will not install and deploy Conda environment unless you specify the runtime parameter `--use-conda`; this way, users can still execute the workflow with their own version of the software if they wish.
