@@ -19,3 +19,5 @@ snakemake --dag | dot -Tpng > dag.png
 ```
 
 The -T<format> parameter of `dot` control the plot's format. Available formats are listed [here](https://www.graphviz.org/doc/info/output.html). 
+
+**Note:** since Snakemake `5.7.0`, you can generate a more detailed graph by using the runtime parameter `--filegraph` instead of `--dag`. The resulting graph will contain information on each job's inputs and outputs.
