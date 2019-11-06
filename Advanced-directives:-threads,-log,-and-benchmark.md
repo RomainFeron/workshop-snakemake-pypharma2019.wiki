@@ -39,6 +39,8 @@ Similarly to `input` and `output`, Snakemake will automatically create all direc
 
 **Suggestion:** it can be convenient to group all log files for your workflow in a `logs/` folder at the root of your workflow's directory. This way, you can easily check the logs for a job in case of failure.
 
+**Note:** since Snakemake `5.7.1`, you can print the log files of failed jobs using the runtime parameter `--show-failed-logs`.
+
 ### The 'benchmark' directive
 
 The `benchmark` directive allows to specify the path to a file that will contain benchmark results for the rule. It follows the syntax `benchmark: <path/to/benchmark/file.txt>`:
