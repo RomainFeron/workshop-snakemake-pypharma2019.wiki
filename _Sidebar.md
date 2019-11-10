@@ -26,3 +26,9 @@
 * [Official wrappers](Official-wrappers)
 * [Workflow organization: guidelines and good practices](https://github.com/RomainFeron/snakemake_workshop/wiki/Workflow-organization:-guidelines-and-good-practices)
 * [Workflow organization: Exercises](https://github.com/RomainFeron/snakemake_workshop/wiki/Workflow-organization:-Exercises)
+
+### Additional advanced concepts
+* [Working with remote input files](Working-with-remote-input-files)
+* [Running Snakemake on clusters and on the cloud](Running-Snakemake-on-clusters-and-on-the-cloud)
+* [Execution profiles](Execution-profiles)
+* [Data dependent conditional execution](Data-dependent-conditional-execution)
