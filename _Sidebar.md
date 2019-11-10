@@ -1,3 +1,5 @@
+[Exercises: General guidelines](https://github.com/RomainFeron/snakemake_workshop/wiki/Exercises:-General-guidelines)
+
 ### Basic concepts 
 * [Defining rules](Defining-rules)
 * [Rule dependencies](Rule-dependencies)
