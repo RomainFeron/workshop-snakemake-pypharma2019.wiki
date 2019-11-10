@@ -28,7 +28,7 @@
 * [Workflow organization: Exercises](https://github.com/RomainFeron/snakemake_workshop/wiki/Workflow-organization:-Exercises)
 
 ### Additional advanced concepts
-* [Working with remote input files](Working-with-remote-input-files)
+* [Working with remote inputs](Working-with-remote-inputs)
 * [Running Snakemake on clusters and on the cloud](Running-Snakemake-on-clusters-and-on-the-cloud)
 * [Execution profiles](Execution-profiles)
 * [Data dependent conditional execution](Data-dependent-conditional-execution)
