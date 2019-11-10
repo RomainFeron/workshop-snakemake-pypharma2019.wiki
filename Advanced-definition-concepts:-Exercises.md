@@ -55,7 +55,7 @@ Let's make our workflow easier to debug and optimize with some logs and benchmar
 
 **Task**
 
-Add a log and benchmark directive to all the rules; think about how to organize this new data.
+Add a log and benchmark directive to all the rules; think about how to organize this new data. You do not need to implement logs for the rule calling an external Python script.
 
 ***
 
