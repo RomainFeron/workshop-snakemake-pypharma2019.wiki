@@ -26,7 +26,7 @@ For now, your rule should align the existing reads file `data/samples/A.fastq`.
 
 **Context**
 
-We have implemented a rule to align reads to a reference, but this rule only works for the reads file `data/A.fastq`. We would like to align another reads file `data/B.fastq`, and maybe even more reads files in the future.
+We have implemented a rule to align reads to a reference, but this rule only works for the reads file `data/samples/A.fastq`. We would like to align another reads file `data/samples/B.fastq`, and maybe even more reads files in the future.
 
 **Task**
 
