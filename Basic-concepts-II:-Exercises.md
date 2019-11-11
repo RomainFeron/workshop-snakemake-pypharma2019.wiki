@@ -69,7 +69,7 @@ Visualize the updated DAG and save it as an image. Try to use the `--forceall` p
 
 We now have a VCF file containing all variants for our samples. We would now like to quantify each type of substitution (*e.g.* A->T, C->A, ...) to detect potential biases. We will write a Python script for that and call it from Snakemake. To simplify, we will only consider single-nucleotide substitutions, and ignore insertions and deletions. 
 
-**This section requires Python programming. There will be hints on how to process the VCF file with Python. If you are not familiar enough with Python to write this script, don't worry! You can use the script provided in [TODO: WHERE IS THE SCRIPT]; try to understand this script as much as possible, and only implement the Snakemake rule.**
+**This section requires Python programming. There will be hints on how to process the VCF file with Python. If you are not familiar enough with Python to write this script, don't worry! You can use the script provided in `solutions/2_basic_concepts_pt2`; try to understand this script as much as possible, and only implement the Snakemake rule.**
 
 **Task**
 
