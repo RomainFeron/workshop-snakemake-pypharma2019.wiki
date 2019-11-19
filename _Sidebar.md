@@ -10,7 +10,7 @@
 * [Non-file rule parameters](Non-file-rule-parameters)
 * [Executing Python code](Executing-Python-code)
 
-### [Basic concepts: Exercises](https://github.com/RomainFeron/snakemake_workshop/wiki/Basic-concepts:-Exercises)
+### [Exercises series 1](https://github.com/RomainFeron/snakemake_workshop/wiki/Basic-concepts:-Exercises)
 
 ### Advanced definition concepts
 * [Config files](Config-files)
