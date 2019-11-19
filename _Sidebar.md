@@ -10,7 +10,7 @@
 * [Non-file rule parameters](Non-file-rule-parameters)
 * [Executing Python code](Executing-Python-code)
 
-### [Exercises series 1](https://github.com/RomainFeron/snakemake_workshop/wiki/Basic-concepts:-Exercises)
+### [Exercises series 1](Exercises-series-1)
 
 ### Advanced concepts
 * [Config files](Config-files)
@@ -20,7 +20,7 @@
 * [Automatic software deployment with Conda](Automatic-software-deployment-with-Conda)
 * [Workflow organization: guidelines and good practices](https://github.com/RomainFeron/snakemake_workshop/wiki/Workflow-organization:-guidelines-and-good-practices)
 
-### [Exercises series 2](https://github.com/RomainFeron/snakemake_workshop/wiki/Advanced-definition-concepts:-Exercises)
+### [Exercises series 2](Exercises-series-2)
 
 ### Additional advanced concepts
 * [Special output types](Special-output-types)
