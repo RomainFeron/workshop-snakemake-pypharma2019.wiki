@@ -1,3 +1,5 @@
+**Before diving into the exercises, please read the [General Guidelines](https://github.com/RomainFeron/snakemake_workshop/wiki/Exercises%3A-General-guidelines/)**
+
 In this first series of exercises, we will implement the basic version of our workflow: 
 
 * aligning reads to a reference genome
