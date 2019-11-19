@@ -12,7 +12,7 @@
 
 ### [Exercises series 1](https://github.com/RomainFeron/snakemake_workshop/wiki/Basic-concepts:-Exercises)
 
-### Advanced definition concepts
+### Advanced concepts
 * [Config files](Config-files)
 * [Functions as input and output for rules](Functions-as-input-and-output-for-rules)
 * [Advanced directives: threads, log, and benchmark](https://github.com/RomainFeron/snakemake_workshop/wiki/Advanced-directives:-threads,-log,-and-benchmark)
