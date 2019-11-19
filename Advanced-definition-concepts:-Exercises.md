@@ -1,4 +1,4 @@
-In this third series of exercises, we will make use of the advanced definitions introduced in this section to improve our workflow, making it more customizable and user-friendly. The main difficulty should come from question 4. This series may not feel as exciting as the previous ones, as there are fewer concepts to master, but at the end, your workflow will be much more solid than before !
+In this second series of exercises, we will improve our workflow to make it more customizable, portable and maintainable.
 
 ***
 
