@@ -34,6 +34,7 @@ Add a config file to specify parameter values for the workflow, and use it in th
 
 * Try to identify the parameters that can be defined in the config file; there are at least three that are listed in the hint below
 * Modify the rules to make use of the config file
+* Remember that the content of the config file is stored in a dictionary, named `config`
 
 **Hints**
 
@@ -51,11 +52,11 @@ Add a config file to specify parameter values for the workflow, and use it in th
 
 **Context**
 
-Let's make our workflow easier to debug and optimize with some logs and benchmarks !
+Let's make our workflow easier to debug and optimize with some logs and benchmarks!
 
 **Task**
 
-Add a log and benchmark directive to all the rules; think about how to organize this new data. You do not need to implement logs for the rule calling an external Python script.
+Add a log and benchmark directive to the alignment and variant calling rules. You do not need to implement logs for the rule calling an external Python script.
 
 ***
 
@@ -94,20 +95,75 @@ Implement a parameter in the config file to specify samples and associated read 
 
 **Context**
 
-Here, we are working with toy datasets, and space is not an issue. With real data, output files can easily grow very large. We would like to only keep important output files at the end of a run. 
+To make our workflow reproducible, we will make use of the Conda integration feature of Snakemake, so that users do not need to manually manage software dependencies. **Note: the first execution of the workflow after adding Conda environments will take some time, because Conda will have to install all the software**.
 
 **Task**
 
-Modify the workflow to only retain important output files.
+Update the workflow to make use of Conda environments. You can decide how to organize these environments (single environment for the entire workflow, one environment per rule, ...).
+
+**Details**
+
+* Create one or several conda environment files for your workflow
+* Add a conda directive to all rules that make use of these environments
+
+***
+
+
+### Bonus exercise 1
+
+**Context**
+
+Although our workflow does not implement many rules, we can break it down in modules so that maintaining and extending the workflow is easier in the future. 
+
+**Task**
+
+Break down the workflow in modules in a way that makes sense to you.
+
+**Details**
+
+* Think of the best way to group rules in modules
+* Update the Snakefile to use your new modules
 
 **Hints**
 
 <details>
-  <summary>How to remove unimportant files</summary>
-  <br/>Make use of the "temporary" output decoration function
+  <summary>Suggested organization</summary>
+  <br/>You could group together rules related to alignment and handling of BAM files in one snakefile, and rules related to variant calling and post-processing in another snakefile.
 </details>
 
-<details>
-  <summary>Which files are not important ?</summary>
-  <br/>Our workflow produces two BAM files per sample. We only need to keep the sorted one, we can discard the original BAM file
-</details>
+***
+
+### Bonus exercise 2
+
+**Context**
+
+After adding conda environments, we now have all the files that will be in the final version of our workflow. It's a good time to organize the directory according to the official guidelines.
+
+**Task**
+
+Organize the workflow directory to follow the official guidelines.
+
+**Details**
+
+* Implement the proper directory structure
+* Name and organize files according to the guidelines; add comments if you would like
+
+***
+
+### Bonus exercise 3
+
+**Context**
+
+This is it, the workflow is now complete ! All that's left to do is to create an archive for redistribution.
+
+**Task**
+
+Create an archive of your workflow using Snakemake's built-in functionality
+
+***
+
+**If you followed the workshop to this point, you’ll have a good example of Snakemake workflow that you can use as reference to build your own workflows. Hopefully, you are now familiar with the proper practices to organize, implement, and run a solid Snakemake workflow. There are several additional advanced concepts, and we cannot cover them all. In the next section, we will present the ones we thought are the most important most users.**
+
+**If you are seriously interested in using Snakemake in your own work, it is advised to read the entire documentation once to learn about all the features of Snakemake.**
+
+**Finally, feel free to contact us with any questions about Snakemake. Although we are not official experts and we may not be able to answer your question, we have been using it for some time and we may save you a day or two of head scratching, just because we encountered the exact same problem as you and spent a day scratching our own head ;)**
