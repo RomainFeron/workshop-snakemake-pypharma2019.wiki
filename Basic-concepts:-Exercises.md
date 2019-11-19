@@ -19,6 +19,7 @@ For now, your rule should align the existing reads file `data/samples/A.fastq`.
 * The command to align reads to an indexed assembly with BWA is `bwa mem <assembly_file> <reads_file>`
 * BWA mem outputs alignments in the SAM format; usually, it is advised to use the BAM format, which is a compressed binary version of SAM. SAM files can be converted to BAM with the software [Samtools](http://www.htslib.org/doc/samtools.html); in this case, we can pipe the output of BWA to samtools to obtain a BAM file with the following command: `bwa mem <assembly_file> <reads_file> | samtools view -b > <output_file>`
 * The **-b** flag in `samtools view` specifies to output the results in BAM format. By default, the results of `samtools view` are output to `stdout`, which we redirect to the output file with `>`. 
+* The output file will have the extension `.bam`.
 
 ***
 
@@ -37,6 +38,7 @@ Generalize the alignment rule to handle any reads file present in `data`. From n
 <details>
   <summary>Click to expand</summary>
   <br/>Use a wildcard to specify the reads file name.
+  <br/>Don't forget the extension: '.bam'
 </details>
 
 ***
@@ -55,6 +57,7 @@ Implement a rule to sort the BAM files with [Samtools](http://www.htslib.org/doc
 
 * The command to sort BAM files with Samtools is `samtools sort -O bam <alignment_file> > <output_file>`
 * The **-O** parameter specify the output format. By default, the results are output to `stdout`, which we redirect to the output file with `>`. 
+* The output file will have the extension `.sorted.bam`.
 
 ***
 
@@ -71,6 +74,7 @@ Implement a rule to index the sorted BAM files with [Samtools](http://www.htslib
 **Details**
 
 * The command to index BAM files with Samtools is `samtools index <alignment_file>`
+* For this rule, you don't have to specify the output file in the command, but it will be automatically generated. The output file will have extension `.bam.bai`.
 
 ***
 
