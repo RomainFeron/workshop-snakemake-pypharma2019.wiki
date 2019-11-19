@@ -1,4 +1,9 @@
-In this first series of exercises, we will implement the first steps of our Variant calling pipeline: aligning reads to a reference genomes, and sorting and indexing the resulting alignment files. We will use all the basic concepts introduced in this section.
+In this first series of exercises, we will implement the basic version of our workflow: 
+
+* aligning reads to a reference genome
+* sorting and indexing the resulting alignment files
+* call genomic variants from the alignment files
+* process the variant calling results to generate a table of substitution counts
 
 ***
 
@@ -75,12 +80,6 @@ Implement a rule to index the sorted BAM files with [Samtools](http://www.htslib
 
 * The command to index BAM files with Samtools is `samtools index <alignment_file>`
 * For this rule, you don't have to specify the output file in the command, but it will be automatically generated. The output file will have extension `.bam.bai`.
-
-***
-
-In this second series of exercises, we will finish our basic Variant calling pipeline: we will implement a rule to call genomic variants from the alignment files, and we will process the variant calling results to generate a table of substitution counts using an external script. This series should be conceptually simpler than the first one, but technically more difficult. 
-
-The fourth question requires you to implement the Python script to process the variant calling results; since it is not directly covered by the workshop, there will be many hints to help you along the way. If you are not familiar enough with Python to write this script, it's totally fine! You can use the script provided in `solutions/2_basic_concepts_pt2` and only implement the Snakemake rule.
 
 ***
 
