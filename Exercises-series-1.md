@@ -22,11 +22,10 @@ Implement a rule to align reads to the already indexed assembly using [BWA](http
 **Details**
 
 * The reference assembly file is `data/genome.fa`
-For now, your rule should align the existing reads file `data/samples/A.fastq`.
-* The command to align reads to an indexed assembly with BWA is `bwa mem <assembly_file> <reads_file>`
-* BWA mem outputs alignments in the SAM format; usually, it is advised to use the BAM format, which is a compressed binary version of SAM. SAM files can be converted to BAM with the software [Samtools](http://www.htslib.org/doc/samtools.html); in this case, we can pipe the output of BWA to samtools to obtain a BAM file with the following command: `bwa mem <assembly_file> <reads_file> | samtools view -b > <output_file>`
-* The **-b** flag in `samtools view` specifies to output the results in BAM format. By default, the results of `samtools view` are output to `stdout`, which we redirect to the output file with `>`. 
-* The output file will have the extension `.bam`.
+For now, your rule should only align the existing reads file `data/samples/A.fastq`.
+* The command to align reads to an indexed assembly with BWA is: `bwa mem <assembly_file> <reads_file>`
+* BWA mem outputs alignments in the SAM format; usually, it is advised to use the BAM format (a compressed binary version of SAM). SAM files can be converted to BAM with the software [Samtools](http://www.htslib.org/doc/samtools.html); in this case, we can pipe the output of BWA to samtools to obtain a BAM file with the following command: `bwa mem <assembly_file> <reads_file> | samtools view -b > <output_file>`. Note: by default, the results of `samtools view` are output to `stdout`, we need to redirect it to the output file with `>`
+* The output file will have the extension `.bam` (don't forget to specify this in the output!).
 
 ***
 
