@@ -14,20 +14,17 @@
 
 ### Advanced definition concepts
 * [Config files](Config-files)
-* [Advanced directives: threads, log, and benchmark](https://github.com/RomainFeron/snakemake_workshop/wiki/Advanced-directives:-threads,-log,-and-benchmark)
 * [Functions as input and output for rules](Functions-as-input-and-output-for-rules)
-* [Special output types](Special-output-types)
-* [Wildcard constraints](Wildcard-constraints)
-* [Advanced definition concepts: Exercises](https://github.com/RomainFeron/snakemake_workshop/wiki/Advanced-definition-concepts:-Exercises)
-
-### Workflow organization and advanced execution concepts
-* [Modularization: snakefiles and subworkflows](https://github.com/RomainFeron/snakemake_workshop/wiki/Modularization:-snakefiles-and-subworkflows)
+* [Advanced directives: threads, log, and benchmark](https://github.com/RomainFeron/snakemake_workshop/wiki/Advanced-directives:-threads,-log,-and-benchmark)
+* [Modularization: snakefiles](https://github.com/RomainFeron/snakemake_workshop/wiki/Modularization:-snakefiles-and-subworkflows)
 * [Automatic software deployment with Conda](Automatic-software-deployment-with-Conda)
-* [Official wrappers](Official-wrappers)
 * [Workflow organization: guidelines and good practices](https://github.com/RomainFeron/snakemake_workshop/wiki/Workflow-organization:-guidelines-and-good-practices)
-* [Workflow organization: Exercises](https://github.com/RomainFeron/snakemake_workshop/wiki/Workflow-organization:-Exercises)
+
+### [Exercises series 2](https://github.com/RomainFeron/snakemake_workshop/wiki/Advanced-definition-concepts:-Exercises)
 
 ### Additional advanced concepts
+* [Special output types](Special-output-types)
+* [Official wrappers](Official-wrappers)
 * [Working with remote inputs](Working-with-remote-inputs)
 * [Running Snakemake on clusters and on the cloud](Running-Snakemake-on-clusters-and-on-the-cloud)
 * [Execution profiles](Execution-profiles)
