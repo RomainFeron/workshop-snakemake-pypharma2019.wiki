@@ -6,6 +6,7 @@ Briefly, in the YAML format, parameters are defined with the syntax `<name>: <va
 
 The example below shows a parameter with a single value (`lines_number`), a parameter with multiple values (`samples`), and an example of nested parameters (`resources`):
 
+**config.yaml**
 ```Yaml
 # Parameter with a single value (string, int, float, bool ...)
 lines_number: 5
@@ -19,10 +20,31 @@ resources:
     memory: 4G
 ```
 
-Each parameter can be accessed in Snakefile with the following syntax:
+Then, each parameter can be accessed in Snakefile with the following syntax:
 
 ```Python
 config['lines_number']  # --> 5
 config['samples']  # --> ['sample1', 'sample2']
 config['resources']  # --> {'threads': 4, 'memory': '4G'}
+```
+
+***
+
+**Values stored in the `config` dictionary cannot be accessed directly within the `shell` directive. If you need to use a parameter value in `shell`, define the parameter in `params` and assign its value from the `config` dictionary.**
+
+The following example shows a Snakefile loading the config file `config.yaml` defined above and using the value of the parameter `lines_number` in a rule:
+
+```Python
+
+configfile: 'config.yaml'
+
+rule first_step:
+    input:
+        'data/first_step.txt'
+    output:
+        'results/first_step.tsv'
+    params:
+        lines_number = config['lines_number']
+    shell:
+        'head -n {params.lines_number} {input} > {output}'
 ```
