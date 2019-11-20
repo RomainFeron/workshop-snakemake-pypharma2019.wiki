@@ -239,6 +239,10 @@ Visualize the entire workflow’s Directed Acyclic Graph.
 * Save the results as a PNG or SVG picture.
 * Specify the right targets to visualize the entire workflow!
 
+**Relevant Wiki section**
+
+[Executing workflows](https://github.com/RomainFeron/snakemake_workshop/wiki/Executing-Workflows)
+
 **Hint**
 
 <details>
@@ -251,7 +255,3 @@ Visualize the entire workflow’s Directed Acyclic Graph.
   <br/> To visualize the entire workflow, you need to specify the results of the substitution count rule.
 </details>
 
-
-**Relevant Wiki section**
-
-[Executing workflows](https://github.com/RomainFeron/snakemake_workshop/wiki/Executing-Workflows)
