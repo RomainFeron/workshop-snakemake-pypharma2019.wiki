@@ -2,9 +2,9 @@
 
 In this first series of exercises, we will implement the basic version of our workflow: 
 
-* aligning reads to a reference genome
-* sorting and indexing the resulting alignment files
-* call genomic variants from the alignment files
+* align reads to a reference genome
+* sort and index the resulting alignment files
+* call genomic variants from the sorted alignment files
 * process the variant calling results to generate a table of substitution counts
 
 ***
@@ -22,10 +22,10 @@ Implement a rule to align reads to the already indexed assembly using [BWA](http
 **Details**
 
 * The reference assembly file is `data/genome.fa`
-For now, your rule should only align the existing reads file `data/samples/A.fastq`.
+* For now, your rule should only align the existing reads file `data/samples/A.fastq`.
 * The command to align reads to an indexed assembly with BWA is: `bwa mem <assembly_file> <reads_file>`
 * BWA mem outputs alignments in the SAM format; usually, it is advised to use the BAM format (a compressed binary version of SAM). SAM files can be converted to BAM with the software [Samtools](http://www.htslib.org/doc/samtools.html); in this case, we can pipe the output of BWA to samtools to obtain a BAM file with the following command: `bwa mem <assembly_file> <reads_file> | samtools view -b > <output_file>`. Note: by default, the results of `samtools view` are output to `stdout`, we need to redirect it to the output file with `>`
-* The output file will have the extension `.bam` (don't forget to specify this in the output!).
+* The output file will have the extension `.bam` (don't forget to specify this in the output directive!).
 
 ***
 
@@ -44,7 +44,7 @@ Generalize the alignment rule to handle any reads file present in `data`. From n
 <details>
   <summary>Click to expand</summary>
   <br/>Use a wildcard to specify the reads file name.
-  <br/>Don't forget the extension: '.bam'
+  <br/>Don't forget the output file extension: '.bam'
 </details>
 
 ***
@@ -53,7 +53,7 @@ Generalize the alignment rule to handle any reads file present in `data`. From n
 
 **Context**
 
-We aligned the reads to the reference and generated BAM files. Many analyses assume that BAM files are sorted by genomic coordinates, because sorted BAM files can be processed much more easily than unsorted ones.
+We aligned the reads to the reference and generated BAM files. Many analyses require that BAM files are sorted by genomic coordinates, because sorted BAM files can be processed much more easily than unsorted ones.
 
 **Task**
 
@@ -63,7 +63,7 @@ Implement a rule to sort the BAM files with [Samtools](http://www.htslib.org/doc
 
 * The command to sort BAM files with Samtools is `samtools sort -O bam <alignment_file> > <output_file>`
 * The **-O** parameter specify the output format. By default, the results are output to `stdout`, which we redirect to the output file with `>`. 
-* The output file will have the extension `.sorted.bam`.
+* The output file will have the extension `.sorted.bam` (to differentiate them from the alignment bam files).
 
 ***
 
@@ -80,7 +80,7 @@ Implement a rule to index the sorted BAM files with [Samtools](http://www.htslib
 **Details**
 
 * The command to index BAM files with Samtools is `samtools index <alignment_file>`
-* For this rule, you don't have to specify the output file in the command, but it will be automatically generated. The output file will have extension `.bam.bai`.
+* For this rule, you don't have to specify the output file in the command, as it will be automatically generated. You'll still need to specify the output in the `output` directive! The index file will have the extension `.bam.bai`.
 
 ***
 
@@ -96,7 +96,7 @@ Implement a rule to call genomic variants from the alignment files using [BCFtoo
 
 **Details**
 * The command to generate the VCF file is: `bcftools mpileup -f <assembly_file> <alignment_files> | bcftools call -mv - > <output_file>`
-* This command should process all alignment files together; use concepts from this section to do that. Your rule should also make sure that the alignment files are indexed
+* Variant calling processes all alignment files together; use concepts from this section to do that. Your rule should also make sure that the alignment files are indexed
 * The **-v** flag in bcftools call is used to output only variant sites. The **-m** flags specify to use a specific variant calling model (multiallelic and rare variants caller)
 * The output file will have the extension `.vcf`.
 
@@ -138,13 +138,11 @@ Add a non-file parameter to the variant calling rule to control prior substituti
 
 We now have a VCF file containing all variants for our samples. We would now like to quantify each type of substitution (*e.g.* A->T, C->A, ...) to detect potential biases. 
 
-The Python script is provided in TODO . 
+We provide the external script `create_substitution_table.py` at the root of the `workflow` folder. 
 
-*If you are ahead, you can have fun writing a Python script for that and call it from Snakemake. To simplify, we will only consider single-nucleotide substitutions, and ignore insertions and deletions. *
+*If you are ahead, you can have fun writing the Python script yourself. This script should parse the output of the variant calling rule and output a table of substitution counts for each combination of nucleotides. If you decide to implement the script yourself:*
 
-In this last case:
-
-* Only consider SNPs, *i.e.* single nucleotide substitutions
+* Only consider SNPs, *i.e.* single nucleotide substitutions, ignore insertions and deletions
 * A suggestion of final output would be a tabulated file (tsv) containing a matrix with the following structure:
 
 |   | A | T | G | C |
@@ -160,7 +158,7 @@ Implement a rule to quantify SNP substitutions from the VCF file generated by th
 
 **Details**
 
-* Call the Python script from the rule using the `script` directive. 
+* Call the external Python script `create_substitution_table.py` from the rule using the `script` directive. 
 
 **Hints**
 
@@ -179,7 +177,7 @@ Then, there is a header line starting with a single "#", that you can skip as we
 
 **Context**
 
-We now have a basic implementation of our entire workflow. We have seen how to run Snakemake to generate a given target, and in this case we would run `snakemake <output_of_last_rule>`. We would like to be able to automatically generate the final output when calling `snakemake` without arguments.
+We have a basic implementation of our entire workflow. We have seen how to run Snakemake to generate a given target, and in this case we would run `snakemake <output_of_substitution_count_rule>`. We would like to be able to automatically generate the final output when calling `snakemake` without arguments.
 
 **Task**
 
@@ -189,12 +187,12 @@ Implement a special rule so that the final output is generated by default when r
 
 <details>
   <summary>Special rules</summary>
-  <br/>Remember how the default target is selected if not specified in command line (see the  <a href="https://github.com/RomainFeron/snakemake_workshop/wiki/Executing-Workflows">Executing Workflows</a>  section). Also, a rule does not need to have an output !
+  <br/>Remember how the default target is selected if not specified in command line (see the  <a href="https://github.com/RomainFeron/snakemake_workshop/wiki/Executing-Workflows">Executing Workflows</a>  section). Also, keep in mind that a rule is not required to have an output!
 </details>
 
 <details>
   <summary>Structure of the special rule</summary>
-  <br/>You can define a rule at the top of the Snakefile that will take as input the final output that you want to generate (from the last rule you wrote).
+  <br/>You can define a rule at the top of the Snakefile that will take as input the final output that you want to generate (from the last rule you wrote). This rule should not have any output or any shell command, only an input directive.
 </details>
 
 ***
@@ -223,5 +221,5 @@ Visualize the entire workflow’s Directed Acyclic Graph.
 
 <details>
   <summary>Targets</summary>
-  <br/> To visualize the entire workflow, you need to specify the results of the variant parsing rule.
+  <br/> To visualize the entire workflow, you need to specify the results of the substitution count rule.
 </details>
