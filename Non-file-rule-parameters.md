@@ -28,4 +28,4 @@ rule first_step:
         'head -n {params.lines} {input} > {output}'
 ```
 
-Just like for `input` and `output`, you can defined several parameters. In this case, do not forget the comma between each entry ! It is the source of many unintuitive error messages.
+Just like for `input` and `output`, you can define several parameters. In this case, do not forget the comma between each entry! It is the source of many unintuitive error messages.
