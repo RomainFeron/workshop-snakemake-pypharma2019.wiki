@@ -66,7 +66,7 @@ rule aggregate:
         'results/aggregate.txt'
 ```
 
-With these definitions, running snakemake with the target `results/aggregate.txt` will execute the rule `first_step` separately on the three input files `sample_1.txt, sample_2.txt, sample_3.txt`.
+With these definitions, running snakemake with the target `results/aggregate.txt` will execute the rule `first_step` separately on the three input files `sample_1.txt`, `sample_2.txt`, `sample_3.txt`.
 
 ***
 
