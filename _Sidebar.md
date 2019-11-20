@@ -6,7 +6,6 @@
 * [Wildcards](Wildcards)
 * [Executing workflows](Executing-Workflows)
 * [The expand syntax](The-'expand'-syntax)
-* [Multiple and named inputs and outputs](Multiple-and-named-inputs-and-outputs)
 * [Non-file rule parameters](Non-file-rule-parameters)
 * [Executing Python code](Executing-Python-code)
 
