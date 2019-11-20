@@ -45,6 +45,31 @@ rule first_step:
 
 With this implementation, samples can be easily added, removed, or updated by only modifying the list stored in `numbers`.
 
+**Note: in this example, the rule first_step will use all three input files to generate a single output file. The expand syntax does not apply the rule separately to the three files! The following example illustrates how the expand syntax can be used to execute a rule on multiple input files:**
+
+```Python
+
+numbers = [1, 2, 3]
+
+rule first_step:
+    input:
+        'data/sample_{number}.txt' 
+    output:
+        'results/sample_{number}_processed.tsv'
+    shell:
+        'cat {input} | grep "snakemake" > {output}'
+
+rule aggregate:
+    input:
+        expand('results/sample_{number}_processed.tsv', number=numbers)
+    output:
+        'results/aggregate.txt'
+```
+
+With these definitions, running snakemake with the target `results/aggregate.txt` will execute the rule `first_step` separately on the three input files `sample_1.txt, sample_2.txt, sample_3.txt`.
+
+***
+
 The `expand` function can be used on multiple wildcards; by default, the product of wildcard values will be generated:
 
 ```Python
