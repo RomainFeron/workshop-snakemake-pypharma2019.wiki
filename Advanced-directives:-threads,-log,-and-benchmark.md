@@ -1,5 +1,7 @@
 So far, we have seen the directives `input` and `output` to manage files, `shell`, `run`, and `script` to execute the rule, and `params` for non-file parameters. There are a few other directives available to control a rule's advanced features. In this section, we will learn about the directives `threads`, `log`, and `benchmark`.
 
+***
+
 ### The 'threads' directive
 
 The `threads` directive allows to specify the number of threads that Snakemake will allocate to each job spawned by a rule. It follows the syntax `threads: <number_of_threads>`:
@@ -16,6 +18,8 @@ rule first_step:
 ```
 
 This directive only applies to software that can make use of a `threads` parameters; Snakemake cannot parallelize a software automatically. However, you can specify the total number of cores allocated to Snakemake with the runtime parameters `--cores <number_of_cores>`, and Snakemake will then run multiple jobs in parallel when possible. Note that the number of threads allocated to all jobs running at a given time cannot exceed the value specified with `--cores`. Therefore, a rule requiring 4 threads will run will only 2 threads if `--cores` was set to 2.
+
+***
 
 ### The 'log' directive
 
@@ -40,6 +44,8 @@ Similarly to `input` and `output`, Snakemake will automatically create all direc
 **Suggestion:** it can be convenient to group all log files for your workflow in a `logs/` folder at the root of your workflow's directory. This way, you can easily check the logs for a job in case of failure.
 
 **Note:** since Snakemake `5.7.1`, you can print the log files of failed jobs using the runtime parameter `--show-failed-logs`.
+
+***
 
 ### The 'benchmark' directive
 
