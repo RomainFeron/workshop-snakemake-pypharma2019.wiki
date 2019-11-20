@@ -40,6 +40,10 @@ Add a config file to specify parameter values for the workflow, and use it in th
 * Modify the rules to make use of the config file
 * Remember that the content of the config file is stored in a dictionary named `config`
 
+**Relevant Wiki section**
+
+[Config files](https://github.com/RomainFeron/snakemake_workshop/wiki/Config-files)
+
 **Hints**
 
 <details>
@@ -48,10 +52,6 @@ Add a config file to specify parameter values for the workflow, and use it in th
   <br/> - Number of threads for BWA mem
   <br/> - Prior mutation rate for bcftools call
 </details>
-
-**Relevant Wiki section**
-
-[Config files](https://github.com/RomainFeron/snakemake_workshop/wiki/Config-files)
 
 ***
 
