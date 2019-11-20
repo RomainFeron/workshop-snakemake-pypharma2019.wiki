@@ -18,6 +18,10 @@ Add a threads directive to the alignment rule, and test its effect.
 * Specify a default value of `1` for the number of threads
 * If you are running Snakemake locally, test the effect of the number of threads on the job's runtime. What happens if you do not specify `--cores` when running Snakemake ?
 
+**Relevant Wiki section**
+
+[Threads, log, and benchmark](https://github.com/RomainFeron/snakemake_workshop/wiki/Advanced-directives:-threads,-log,-and-benchmark)
+
 ***
 
 ### Exercise 2
@@ -45,6 +49,10 @@ Add a config file to specify parameter values for the workflow, and use it in th
   <br/> - Prior mutation rate for bcftools call
 </details>
 
+**Relevant Wiki section**
+
+[Config files](https://github.com/RomainFeron/snakemake_workshop/wiki/Config-files)
+
 ***
 
 ### Exercise 3
@@ -56,6 +64,10 @@ Let's make our workflow easier to debug and optimize with some logs and benchmar
 **Task**
 
 Add a log and benchmark directives to the alignment rule and the variant calling rule.
+
+**Relevant Wiki section**
+
+[Threads, log, and benchmark](https://github.com/RomainFeron/snakemake_workshop/wiki/Advanced-directives:-threads,-log,-and-benchmark)
 
 ***
 
@@ -75,6 +87,10 @@ Implement a parameter in the config file to specify samples and associated read 
 * Modify the variant calling rule to use sample names from the config file
 * Modify the alignment rule to get the path to the reads file for a sample from the config file
 * Add the sample `C` to the list of samples (reads file path: `data/samples/C.fastq`)
+
+**Relevant Wiki section**
+
+[Config files](https://github.com/RomainFeron/snakemake_workshop/wiki/Config-files)
 
 **Hints**
 
@@ -106,6 +122,10 @@ Update the workflow to make use of Conda environments. You can decide how to org
 * The tools to include in the environment are `bwa` (version 0.7.17), `samtools` (version 1.9), and `bcftools` (version 1.9)
 * Add a conda directive to all rules that use these tools
 
+**Relevant Wiki section**
+
+[Automatic software deployment with Conda](https://github.com/RomainFeron/snakemake_workshop/wiki/Automatic-software-deployment-with-Conda)
+
 ***
 
 ### Bonus exercise 1
@@ -130,6 +150,10 @@ Break down the workflow in modules in a way that makes sense to you.
   <br/>You could group together rules related to alignment and handling of BAM files in one snakefile, and rules related to variant calling and post-processing in another snakefile.
 </details>
 
+**Relevant Wiki section**
+
+[Modularization: snakefiles and subworkflows](https://github.com/RomainFeron/snakemake_workshop/wiki/Modularization:-snakefiles-and-subworkflows)
+
 ***
 
 ### Bonus exercise 2
@@ -147,6 +171,10 @@ Organize the workflow directory to follow the official guidelines.
 * Implement the proper directory structure
 * Name and organize files according to the guidelines; add comments if you would like
 
+**Relevant Wiki section**
+
+[Workflow organization: guidelines and good practices](https://github.com/RomainFeron/snakemake_workshop/wiki/Workflow-organization:-guidelines-and-good-practices)
+
 ***
 
 ### Bonus exercise 3
@@ -158,6 +186,10 @@ This is it, the workflow is now complete ! All that's left to do is to create an
 **Task**
 
 Create an archive of your workflow using Snakemake's built-in functionality
+
+**Relevant Wiki section**
+
+[Workflow organization: guidelines and good practices](https://github.com/RomainFeron/snakemake_workshop/wiki/Workflow-organization:-guidelines-and-good-practices)
 
 ***
 
