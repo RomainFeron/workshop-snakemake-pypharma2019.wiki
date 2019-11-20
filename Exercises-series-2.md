@@ -6,7 +6,7 @@ In this second series of exercises, we will improve our workflow to make it more
 
 **Context**
 
-When working with real data, the alignment process is computationally costly; fortunately, it can be parallelized very efficiently. We would like to make use of this property by parallelizing the alignment step in our workflow.
+When working with real data, the alignment process is computationally expensive; fortunately, it can be parallelized very efficiently. We would like to make use of this property by parallelizing the alignment step in our workflow.
 
 **Task**
 
@@ -24,7 +24,7 @@ Add a threads directive to the alignment rule, and test its effect.
 
 **Context**
 
-Several rules from our workflow now have parameters. It's a good time to make our workflow easily customizable by implement a config file.
+Several rules from our workflow have several parameters. We should make our workflow easily customizable by defining these parameters in a config file.
 
 **Task**
 
@@ -34,7 +34,7 @@ Add a config file to specify parameter values for the workflow, and use it in th
 
 * Try to identify the parameters that can be defined in the config file; there are at least three that are listed in the hint below
 * Modify the rules to make use of the config file
-* Remember that the content of the config file is stored in a dictionary, named `config`
+* Remember that the content of the config file is stored in a dictionary named `config`
 
 **Hints**
 
@@ -43,7 +43,6 @@ Add a config file to specify parameter values for the workflow, and use it in th
   <br/> - Assembly file path
   <br/> - Number of threads for BWA mem
   <br/> - Prior mutation rate for bcftools call
-  <br/>This is the minimum, there can be more !
 </details>
 
 ***
@@ -56,7 +55,7 @@ Let's make our workflow easier to debug and optimize with some logs and benchmar
 
 **Task**
 
-Add a log and benchmark directive to the alignment and variant calling rules. You do not need to implement logs for the rule calling an external Python script.
+Add a log and benchmark directives to the alignment rule and the variant calling rule.
 
 ***
 
@@ -64,7 +63,7 @@ Add a log and benchmark directive to the alignment and variant calling rules. Yo
 
 **Context**
 
-At the moment, samples are defined in a list at the top of the Snakefile (implemented in the first question of the previous [exercises series](https://github.com/RomainFeron/snakemake_workshop/wiki/Basic-concepts-II:-Exercises). To further increase our workflow's usability, we would like to define samples in the config file, so they can easily be added, removed, or modified by the user.
+At the moment, samples are defined in a list at the top of the Snakefile (implemented in the first question of the previous [exercises series](Exercises-series-1). To further improve our workflow's usability, we would like to define samples in the config file, so they can easily be added, removed, or modified by the user.
 
 **Task**
 
@@ -72,16 +71,16 @@ Implement a parameter in the config file to specify samples and associated read 
 
 **Details**
 
-* Add samples as named parameters in the config file; think about how to specify read files
-* Modify the variant calling rule to make use of sample names from the config file
-* Modify the alignment rule to get the reads file for a sample from the config file
-* Add the sample `C` to the list of samples 
+* Add samples as named parameters in the config file; think about how to specify the path to read files
+* Modify the variant calling rule to use sample names from the config file
+* Modify the alignment rule to get the path to the reads file for a sample from the config file
+* Add the sample `C` to the list of samples (reads file path: `data/samples/C.fastq`)
 
 **Hints**
 
 <details>
   <summary>Implementing samples in the config file</summary>
-  <br/>There are several ways we could implement this parameter. Here, we recommend implementing samples as named parameters with the path to the reads file as value: "<sample>: <path/to/reads/file.fastq>"
+  <br/>There are several ways we could implement this parameter. Here, we recommend adding samples as named parameters with the path to the reads file as value: "<sample>: <path/to/reads/file.fastq>"
 </details>
 
 <details>
@@ -104,10 +103,10 @@ Update the workflow to make use of Conda environments. You can decide how to org
 **Details**
 
 * Create one or several conda environment files for your workflow
-* Add a conda directive to all rules that make use of these environments
+* The tools to include in the environment are `bwa` (version 0.7.17), `samtools` (version 1.9), and `bcftools` (version 1.9)
+* Add a conda directive to all rules that use these tools
 
 ***
-
 
 ### Bonus exercise 1
 
