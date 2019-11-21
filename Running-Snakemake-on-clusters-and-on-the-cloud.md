@@ -20,4 +20,4 @@ For more complex workflows, you can pass job information to the submit command w
 
 When running snakemake with a scheduler, don't forget to specify the maximum number of jobs to run in parallel with the execution parameter `--jobs` (**-j**), otherwise only one job will be submitted at a time!
 
-If you are often executing complex workflows on a cluster, it would be a good idea to make use of an [execution profile](#Execution-profiles) to specify default values for execution parameters, and to facilitate resources management when submitting jobs for your workflow.
+If you are often executing complex workflows on a cluster, it would be a good idea to make use of an [execution profile](https://github.com/RomainFeron/snakemake_workshop/wiki/Execution-profiles) to specify default values for execution parameters, and to facilitate resources management when submitting jobs for your workflow.
